@@ -1950,6 +1950,17 @@ textarea.input-simple {
 	color: #475569;
 }
 
+.etiqueta-estado-vacante--cerrada {
+	background-color: #fee2e2;
+	color: #991b1b;
+}
+
+.tarjeta-vacante-empresa--cerrada {
+	border-left: 6px solid #b91c1c;
+	background-color: #f8fafc;
+	opacity: 0.85;
+}
+
 .vacante-empresa-titulo {
 	color: var(--color-primario);
 	margin: 4px 0;
