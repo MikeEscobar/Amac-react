@@ -41,7 +41,7 @@ export default function Pie() {
               <a href="/registro">Registro de Candidatos</a>
             </li>
             <li>
-              <a href="/RegistroEmpresa">Registro de Empresas</a>
+              <a href="/registro-empresa">Registro de Empresas</a>
             </li>
           </ul>
         </div>
