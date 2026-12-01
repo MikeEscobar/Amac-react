@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import BarraLateralEmpresa from '../components/BarraLateralEmpresa'
 
 const HORARIOS = ['Matutino', 'Vespertino', 'Medio tiempo', 'Fines de semana']
 const CATEGORIAS = [
@@ -72,44 +73,7 @@ export default function PublicarVacante() {
 
   return (
     <div className="layout-panel-empresa">
-      <aside>
-        <nav className="panel-sidebar" aria-label="Navegación del Panel de Empresa">
-          <NavLink
-            to="/empresa/vacantes"
-            className={({ isActive }) =>
-              `panel-sidebar-enlace${isActive ? ' panel-sidebar-enlace--activo' : ''}`
-            }
-          >
-            <span className="material-symbols-outlined">work</span> Vacantes Empresa
-          </NavLink>
-          <NavLink
-            to="/empresa/publicar"
-            className={({ isActive }) =>
-              `panel-sidebar-enlace${isActive ? ' panel-sidebar-enlace--activo' : ''}`
-            }
-          >
-            <span className="material-symbols-outlined">post_add</span> Publicar Vacante
-          </NavLink>
-          <NavLink
-            to="/empresa/solicitudes"
-            className={({ isActive }) =>
-              `panel-sidebar-enlace${isActive ? ' panel-sidebar-enlace--activo' : ''}`
-            }
-          >
-            <span className="material-symbols-outlined">people</span> Candidatos
-          </NavLink>
-          <Link to="/" className="panel-sidebar-enlace">
-            <span className="material-symbols-outlined">search</span> Ver Portal Público
-          </Link>
-
-          <div className="panel-sidebar-soporte">
-            <h3 className="panel-sidebar-soporte-titulo">
-              <span className="material-symbols-outlined">support_agent</span> Soporte AMAC 24/7
-            </h3>
-            <p className="panel-sidebar-soporte-desc">Ayuda técnica gratuita</p>
-          </div>
-        </nav>
-      </aside>
+      <BarraLateralEmpresa />
 
       <section>
         <div className="panel-empresa-header">

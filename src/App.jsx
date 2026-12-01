@@ -10,6 +10,7 @@ import RegistroCandidato from './pages/RegistroCandidato'
 import RegistroEmpresa from './pages/RegistroEmpresa'
 import MisSolicitudes from './pages/MisSolicitudes'
 import PublicarVacante from './pages/PublicarVacante'
+import MisVacantes from './pages/MisVacantes'
 
 export default function App() {
   return (
@@ -37,7 +38,15 @@ export default function App() {
                 <PublicarVacante />
               </RutaProtegida>
             }
-            />
+          />
+          <Route
+            path="/empresa/vacantes"
+            element={
+              <RutaProtegida rol="empresa">
+                <MisVacantes />
+              </RutaProtegida>
+            }
+          />
         </Routes>
       </main>
       <Pie />
