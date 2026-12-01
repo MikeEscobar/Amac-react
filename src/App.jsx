@@ -7,7 +7,9 @@ import ListadoVacantes from './pages/ListadoVacantes'
 import DetalleVacante from './pages/DetalleVacante'
 import Login from './pages/Login'
 import RegistroCandidato from './pages/RegistroCandidato'
+import RegistroEmpresa from './pages/RegistroEmpresa'
 import MisSolicitudes from './pages/MisSolicitudes'
+import PublicarVacante from './pages/PublicarVacante'
 
 export default function App() {
   return (
@@ -19,6 +21,7 @@ export default function App() {
           <Route path="/vacantes/:id" element={<DetalleVacante />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<RegistroCandidato />} />
+          <Route path="/registro-empresa" element={<RegistroEmpresa />} />
           <Route
             path="/mis-solicitudes"
             element={
@@ -27,6 +30,14 @@ export default function App() {
               </RutaProtegida>
             }
           />
+          <Route
+            path="/empresa/publicar"
+            element={
+              <RutaProtegida rol="empresa">
+                <PublicarVacante />
+              </RutaProtegida>
+            }
+            />
         </Routes>
       </main>
       <Pie />

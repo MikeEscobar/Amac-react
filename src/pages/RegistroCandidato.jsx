@@ -223,6 +223,11 @@ export default function RegistroCandidato() {
           <span className="material-symbols-outlined">login</span> ¿Ya tiene cuenta registrada?
           Inicie sesión aquí
         </Link>
+
+        <Link to="/registro-empresa" className="enlace-destacado-rojo" style={{ marginTop: '0.5rem' }}>
+          <span className="material-symbols-outlined">domain</span> ¿Representa a una empresa? Regístrela aquí
+        </Link>
+
       </section>
     </div>
   )
