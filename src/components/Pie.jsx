@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 export default function Pie() {
   function cambiarTamanoTexto(px) {
     document.documentElement.style.fontSize = `${px}px`
