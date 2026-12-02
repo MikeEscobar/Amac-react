@@ -11,9 +11,10 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSesion(data.session))
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_evento, nuevaSesion) => {
-      setSesion(nuevaSesion)
-    })
+  const { data: { subscription } } = supabase.auth.onAuthStateChange((_evento, nuevaSesion) => {
+    if (nuevaSesion?.user) setCargando(true)
+    setSesion(nuevaSesion)
+  })
 
     return () => subscription.unsubscribe()
   }, [])

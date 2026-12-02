@@ -22,8 +22,7 @@ titulo text not null,
 sueldo numeric(10,2) not null check (sueldo > 0),
 ubicacion text not null,
 horario text not null
-check (horario in ('Matutino', 'Vespertino', 'Medio tiempo', 'Fines de
-semana')),
+check (horario in ('Matutino', 'Vespertino', 'Medio tiempo', 'Fines de semana')),
 categoria text not null,
 descripcion text not null,
 requisitos text not null,

@@ -56,6 +56,7 @@ export default function App() {
               </RutaProtegida>
             }
           />
+          <Route path="*" element={<Navigate replace to="/"/>} />
         </Routes>
       </main>
       <Pie />

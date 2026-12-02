@@ -27,12 +27,12 @@
 }
 
 .boton--naranja {
-	background-color: var(--color-acento);
+	background-color: var(--color-primario);
 	color: var(--color-superficie);
 }
 
 .boton--naranja:hover {
-	background-color: var(--color-acento-oscuro);
+	background-color: var(--color-primario-oscuro);
 }
 
 .boton--oscuro {
