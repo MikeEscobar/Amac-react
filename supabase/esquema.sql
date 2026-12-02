@@ -157,3 +157,24 @@ where v.id = vacante_id and v.empresa_id = auth.uid())
 -- De una solicitud solo se puede modificar el estatus
 revoke update on public.solicitudes from anon, authenticated;
 grant update (estatus) on public.solicitudes to authenticated;
+
+-- Columna para registrar la fecha y hora del último cambio de estatus (RF-024)
+alter table public.solicitudes
+add column if not exists actualizada_en timestamptz;
+
+-- Función y trigger automático al cambiar el estatus de una solicitud
+create or replace function public.registrar_fecha_cambio_estatus()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.estatus is distinct from old.estatus then
+    new.actualizada_en := now();
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists al_actualizar_estatus_solicitud on public.solicitudes;
+create trigger al_actualizar_estatus_solicitud
+before update on public.solicitudes
+for each row execute function public.registrar_fecha_cambio_estatus();
+
