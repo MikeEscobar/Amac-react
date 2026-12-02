@@ -6,41 +6,50 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [sesion, setSesion] = useState(undefined)
   const [perfil, setPerfil] = useState(null)
-  const [cargando, setCargando] = useState(true)
+  const [perfilUsuarioId, setPerfilUsuarioId] = useState(undefined)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSesion(data.session))
 
-  const { data: { subscription } } = supabase.auth.onAuthStateChange((_evento, nuevaSesion) => {
-    if (nuevaSesion?.user) setCargando(true)
-    setSesion(nuevaSesion)
-  })
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_evento, nuevaSesion) => {
+      setSesion(nuevaSesion)
+    })
 
     return () => subscription.unsubscribe()
   }, [])
 
   const sesionLista = sesion !== undefined
-  const usuarioId = sesion?.user.id
+  const usuarioId = sesion?.user?.id ?? null
 
   useEffect(() => {
     if (!sesionLista) return
+
     if (!usuarioId) {
       setPerfil(null)
-      setCargando(false)
+      setPerfilUsuarioId(null)
       return
     }
 
-    setCargando(true)
+    let activo = true
     supabase
       .from('perfiles')
       .select('*')
       .eq('id', usuarioId)
       .single()
       .then(({ data }) => {
+        if (!activo) return
         setPerfil(data)
-        setCargando(false)
+        setPerfilUsuarioId(usuarioId)
       })
+
+    return () => {
+      activo = false
+    }
   }, [sesionLista, usuarioId])
+
+  const cargando = !sesionLista || perfilUsuarioId !== usuarioId
 
   return (
     <AuthContext.Provider value={{ sesion, perfil, cargando }}>
