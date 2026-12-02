@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Encabezado from './components/Encabezado'
 import Pie from './components/Pie'
 import RutaProtegida from './components/RutaProtegida'
