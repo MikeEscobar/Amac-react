@@ -10,3 +10,4 @@ export default function RutaProtegida({ rol, children }) {
 
   return children
 }
+

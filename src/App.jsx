@@ -2,16 +2,16 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Encabezado from './components/Encabezado'
 import Pie from './components/Pie'
 import RutaProtegida from './components/RutaProtegida'
-
 import ListadoVacantes from './pages/ListadoVacantes'
 import DetalleVacante from './pages/DetalleVacante'
 import Login from './pages/Login'
 import RegistroCandidato from './pages/RegistroCandidato'
 import RegistroEmpresa from './pages/RegistroEmpresa'
 import MisSolicitudes from './pages/MisSolicitudes'
-import PublicarVacante from './pages/PublicarVacante'
 import MisVacantes from './pages/MisVacantes'
+import PublicarVacante from './pages/PublicarVacante'
 import SolicitudesRecibidas from './pages/SolicitudesRecibidas'
+import MiPerfil from './pages/MiPerfil'
 
 export default function App() {
   return (
@@ -24,11 +24,21 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<RegistroCandidato />} />
           <Route path="/registro-empresa" element={<RegistroEmpresa />} />
+
           <Route
             path="/mis-solicitudes"
             element={
               <RutaProtegida rol="candidato">
                 <MisSolicitudes />
+              </RutaProtegida>
+            }
+          />
+
+          <Route
+            path="/empresa/vacantes"
+            element={
+              <RutaProtegida rol="empresa">
+                <MisVacantes />
               </RutaProtegida>
             }
           />
@@ -41,14 +51,6 @@ export default function App() {
             }
           />
           <Route
-            path="/empresa/vacantes"
-            element={
-              <RutaProtegida rol="empresa">
-                <MisVacantes />
-              </RutaProtegida>
-            }
-          />
-          <Route
             path="/empresa/solicitudes"
             element={
               <RutaProtegida rol="empresa">
@@ -56,10 +58,21 @@ export default function App() {
               </RutaProtegida>
             }
           />
-          <Route path="*" element={<Navigate replace to="/"/>} />
+
+          <Route
+            path="/perfil"
+            element={
+              <RutaProtegida>
+                <MiPerfil />
+              </RutaProtegida>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Pie />
     </>
   )
 }
+
