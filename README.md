@@ -2,8 +2,8 @@
 
 Aplicación web desarrollada con  **React (Vite)** , **Supabase (PostgreSQL, Auth y Row Level Security)** y desplegada en **Vercel** para la asociación  **AMAC ( *asociAMayores A.C.* )** . La plataforma conecta a adultos mayores con empresas empleadoras inclusivas mediante vacantes verificadas, horarios flexibles y una interfaz diseñada bajo principios de accesibilidad visual y navegación sencilla.
 
-* **Despliegue en producción (Vercel):** **[https://tu-proyecto.vercel.app]**
-* **Repositorio en GitHub:** **[https://github.com/MikeEscobar/Amac-react]**
+* **Despliegue en producción (Vercel):** [amac-react.vercel.app](https://amac-react.vercel.app/)
+* **Repositorio en GitHub:** [github.com/MikeEscobar/Amac-react](https://github.com/MikeEscobar/Amac-react)
 * **Video de la Demo: [drive.google.com/file/d/15q5ahGG9GJYgvBvp8gM8H5NHRBZsNzwE/view?usp=sharing](https://drive.google.com/file/d/15q5ahGG9GJYgvBvp8gM8H5NHRBZsNzwE/view?usp=sharing)**
 
 ## Equipo y Aportaciones
@@ -153,11 +153,11 @@ Todas las tablas tienen RLS habilitado ( **enable row level security** ) y funci
 | **RF-021** | Pausar, reactivar y cerrar vacantes                                                    | **MisVacantes.jsx**                                       | **Completo**  |
 | **RF-022** | Visualización de candidatos postulados por vacante                                    | **SolicitudesRecibidas.jsx**                              | **Completo**  |
 | **RF-024** | Cambio de estatus de solicitud y registro de fecha/hora de actualización*(Extra)*     | **SolicitudesRecibidas.jsx**/**MisSolicitudes.jsx** | **Completo**  |
-| **RF-029** | (Extra)Recuperación de contraseña                                                    | Sin asignar                                                     | No agregado         |
-| **RF-041** | (Extra)Guardado de vacantes favoritas                                                  | Sin asignar                                                     | No agregado         |
+| **RF-029** | (Extra)Recuperación de contraseña                                                    | Sin asignar                                                     | Pendiente           |
+| **RF-041** | (Extra)Guardado de vacantes favoritas                                                  | Sin asignar                                                     | Pendiente           |
 | **RF-051** | Contacto telefónico directo con la empresa ( **tel:** ) cuando esté habilitado | **DetalleVacante.jsx**                                    | **Completo**  |
 | **RF-054** | Validación y aprobación de candidatos por AMAC para poder postularse                 | **esquema.sql**/ Supabase Table Editor                    | **Completo**  |
-| **RF-055** | (Extra)Proceso de selección por etapas personalizadas                                 | Sin asignar                                                     | No agregado         |
+| **RF-055** | (Extra)Proceso de selección por etapas personalizadas                                 | Sin asignar                                                     | Pendiente           |
 
 ## Cuentas de Prueba
 
