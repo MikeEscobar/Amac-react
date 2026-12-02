@@ -35,13 +35,13 @@ export default function Pie() {
           <h3>Enlaces Accesibles</h3>
           <ul>
             <li>
-              <a href="/">Bolsa de Trabajo Activa</a>
+              <Link to="/">Bolsa de Trabajo Activa</Link>
             </li>
             <li>
-              <a href="/registro">Registro de Candidatos</a>
+              <Link to="registro">Registro de Candidatos</Link>
             </li>
             <li>
-              <a href="/registro-empresa">Registro de Empresas</a>
+              <Link to="/registro-empresa">Registro de Empresas</Link>
             </li>
           </ul>
         </div>

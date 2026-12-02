@@ -96,6 +96,14 @@ export default function Encabezado() {
                   <br />
                   Gratis
                 </NavLink>
+                <NavLink
+                  to="/registro-empresa"
+                  className={({ isActive }) => `nav-link-bloque${isActive ? ' activo' : ''}`}
+                >
+                  Soy
+                  <br />
+                  Empresa
+                </NavLink>
               </>
             )}
           </nav>
